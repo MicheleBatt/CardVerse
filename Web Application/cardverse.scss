@@ -1,0 +1,99 @@
+// Stili per la mappa Leaflet dei trasferimenti di certificato
+#movements_map {
+  .leaflet-container {
+    position: relative;
+    overflow: hidden;
+
+    * {
+      box-sizing: border-box;
+    }
+  }
+
+  .leaflet-pane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 400;
+  }
+
+  .leaflet-tile-pane {
+    z-index: 200;
+  }
+
+  .leaflet-overlay-pane {
+    z-index: 400;
+  }
+
+  .leaflet-shadow-pane {
+    z-index: 500;
+  }
+
+  .leaflet-marker-pane {
+    z-index: 600;
+  }
+
+  .leaflet-tooltip-pane {
+    z-index: 650;
+  }
+
+  .leaflet-popup-pane {
+    z-index: 700;
+  }
+
+  .leaflet-tile-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .leaflet-tile {
+    position: absolute;
+    width: 256px;
+    height: 256px;
+    transform-origin: 0 0;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  img.leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  // Fix per i marker: assicura posizionamento corretto
+  .leaflet-marker-icon,
+  .leaflet-marker-shadow {
+    display: block;
+  }
+
+  // Assicura che il sistema di coordinate non venga sovrascritto
+  .leaflet-zoom-anim .leaflet-zoom-animated {
+    transition: transform 0.25s cubic-bezier(0,0,0.25,1);
+  }
+
+  // Stili per i marker viola personalizzati
+  .custom-purple-marker,
+  .custom-purple-marker-hover {
+    background: transparent;
+    border: none;
+
+    svg {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      transition: all 0.3s ease;
+
+      image {
+        opacity: 1;
+      }
+    }
+  }
+
+  .custom-purple-marker-hover svg {
+    filter: drop-shadow(0 4px 8px rgba(79, 155, 233, 0.5));
+  }
+
+  // Animazione per il disegno degli archi
+  .leaflet-overlay-pane path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
